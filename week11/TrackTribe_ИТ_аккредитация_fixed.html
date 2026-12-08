@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrackTribe — Подготовка к ИТ-аккредитации</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #131317;
+  --paper2: #1E1D24;
+  --sur: rgba(29, 28, 35, 0.90);
+  --rose: #D88498;
+  --rose-ink: #ECA0B2;
+  --rose-soft: rgba(216, 132, 152, 0.14);
+  --rose-border: rgba(216, 132, 152, 0.36);
+  --ink: #F5F2F4;
+  --ink-soft: #DCD6DA;
+  --mut: #A9A1A6;
+  --line: #2E2C35;
+  --ok: #5CE0A0;
+  --warn: #F2C16B;
+  --bad: #F47986;
+  --grad: linear-gradient(125deg, #D88498 0%, #E5AC97 100%);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  height: 100%; background: #0B0B0E; color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden; -webkit-font-smoothing: antialiased;
+}
+#stage { position: fixed; inset: 0 0 48px 0; display: grid; place-items: center; }
+#scaler {
+  width: 1280px; height: 720px; position: relative; transform-origin: center center;
+  box-shadow: 0 28px 80px rgba(0,0,0,0.78), 0 0 0 1px rgba(255,255,255,0.06);
+  border-radius: 10px; overflow: hidden; background: var(--bg-deep);
+}
+.slide {
+  position: absolute; inset: 0; width: 1280px; height: 720px;
+  background: radial-gradient(circle at 88% 12%, rgba(216, 132, 152, 0.11), transparent 45%),
+              radial-gradient(circle at 12% 88%, rgba(229, 172, 151, 0.08), transparent 48%),
+              var(--bg-deep);
+  padding: 32px 52px 22px; display: grid; grid-template-rows: auto 1fr auto; gap: 14px;
+  opacity: 0; visibility: hidden; transform: translateY(12px) scale(0.992);
+  transition: opacity .35s var(--ease), transform .35s var(--ease), visibility 0s linear .35s;
+}
+.slide.on { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--ease), transform .35s var(--ease); z-index: 2; }
+.s-head { display: flex; flex-direction: column; gap: 5px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.s-head-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kick {
+  font-family: "JetBrains Mono", monospace; font-size: 11.5px; letter-spacing: .15em;
+  text-transform: uppercase; font-weight: 700; color: var(--rose-ink);
+  display: inline-flex; align-items: center; gap: 9px;
+}
+.kick::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--grad); border-radius: 2px; }
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.12; }
+h2 { font-size: 31px; font-weight: 800; color: var(--ink); }
+h3 { font-size: 16.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.sub { color: var(--mut); font-size: 14px; line-height: 1.42; }
+.body { min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 8px; }
+.src { font-size: 11.2px; color: var(--mut); line-height: 1.38; }
+.src b { color: var(--ink-soft); }
+.pageno {
+  font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 600;
+  color: var(--rose-ink); background: var(--paper2); padding: 4px 10px;
+  border-radius: 6px; border: 1px solid var(--line); white-space: nowrap;
+}
+.badge {
+  display: inline-flex; align-items: center; font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; border: 1px solid; white-space: nowrap;
+}
+.b-code { color: #F5B8C6; border-color: rgba(216,132,152,0.5); background: rgba(216,132,152,0.16); }
+.b-ok { color: #74E8B0; border-color: rgba(92,224,160,0.45); background: rgba(46,158,107,0.18); }
+.b-warn { color: #F7CA79; border-color: rgba(242,193,107,0.45); background: rgba(199,127,26,0.18); }
+.cards { display: grid; gap: 13px; }
+.card {
+  background: var(--sur); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 17px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.card.hl { background: linear-gradient(165deg, rgba(216,132,152,0.16) 0%, rgba(29,28,35,0.94) 100%); border-color: var(--rose); }
+.card.accent { border-left: 4px solid var(--rose); }
+.card p { font-size: 13px; color: var(--mut); line-height: 1.44; }
+.big { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 27px; color: var(--rose-ink); line-height: 1.08; }
+.num { font-family: "JetBrains Mono", monospace; }
+ul.list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.42; color: var(--ink-soft); }
+ul.list li { position: relative; padding-left: 15px; }
+ul.list li::before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--rose); }
+.table-wrap { background: var(--sur); border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font-size: 12.4px; }
+th {
+  font-family: "JetBrains Mono", monospace; font-size: 10.5px; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--mut); text-align: left; padding: 8px 11px;
+  border-bottom: 1.5px solid var(--line); background: #1B1A22;
+}
+td { padding: 7px 11px; border-bottom: 1px solid var(--line); color: var(--ink-soft); line-height: 1.35; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+.yes { color: var(--ok); font-weight: 700; }
+.mid { color: var(--warn); font-weight: 700; }
+#hud {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 48px; z-index: 50;
+  display: flex; align-items: center; gap: 14px; padding: 0 24px;
+  background: rgba(15,15,19,0.92); border-top: 1px solid rgba(255,255,255,0.08);
+  color: #CFC9CC; font-family: "JetBrains Mono", monospace; font-size: 12px;
+}
+#bar { flex: 1; height: 4px; background: #2E2D36; border-radius: 4px; overflow: hidden; cursor: pointer; }
+#bar i { display: block; height: 100%; width: 0; background: var(--grad); transition: width .35s var(--ease); }
+#hud button, #hud select {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14);
+  color: #F4EFF1; border-radius: 8px; height: 30px; padding: 0 11px; cursor: pointer; font-family: inherit; font-size: 12px;
+}
+#hud select { background: #1B1A21; max-width: 260px; }
+@media print {
+  html, body { overflow: visible; background: #131317; height: auto; }
+  #stage { position: static; display: block; }
+  #scaler { width: auto; height: auto; transform: none !important; box-shadow: none; }
+  #hud { display: none; }
+  .slide { position: relative; opacity: 1 !important; visibility: visible !important; transform: none !important; page-break-after: always; margin: 0 auto; }
+  @page { size: 1280px 720px; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div id="stage"><div id="scaler">
+
+<!-- 01 · ТИТУЛ -->
+<section class="slide on" data-title="01 · ИТ-аккредитация TrackTribe">
+  <div class="s-head"><div class="s-head-top"><div class="kick">Практическое занятие № 22 · Подготовка к ИТ-аккредитации</div><span class="badge b-code">Неделя 11 · ООО «ТрекТрайб»</span></div></div>
+  <div class="body" style="justify-content:center;gap:24px">
+    <div>
+      <h1 style="font-size:62px;font-weight:800;margin-bottom:10px">ИТ-аккредитация <span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent">TrackTribe</span></h1>
+      <p class="sub" style="font-size:16px;max-width:940px">Соответствие требованиям Минцифры (ПП № 1729 в ред. 2026 г.), комплект документов, чек-лист сайта и план подачи заявки для ООО «ТрекТрайб» в первые месяцы после регистрации.</p>
+    </div>
+    <div class="cards" style="grid-template-columns:repeat(4,1fr)">
+      <div class="card"><div class="big">15 раб. дн.</div><p style="margin-top:6px">срок решения по заявке — п. 16 Положения № 1729</p></div>
+      <div class="card"><div class="big">до 1 июня</div><p style="margin-top:6px">ежегодное подтверждение; автопродления с 2026 нет</p></div>
+      <div class="card"><div class="big">&gt; 30 %</div><p style="margin-top:6px">доля ИТ-выручки для статуса; ≥ 70 % — для льгот ФНС</p></div>
+      <div class="card hl"><div class="big">0 из 2</div><p style="margin-top:6px">зарплатный и выручечный барьеры в 2026 к нам не применяются</p></div>
+    </div>
+  </div>
+  <div class="foot"><div class="src">Авторы: <b>Меджидов Заур</b> (тимлид / директор) · <b>Амини Аким</b> (аналитик) · ЭФБО-04-23 · Преподаватель: <b>Адышкин С.С.</b></div><div class="pageno">01 / 12</div></div>
+</section>
+
+<!-- 02 · ОТПРАВНАЯ ТОЧКА -->
+<section class="slide" data-title="02 · Отправная точка: ООО «ТрекТрайб»">
+  <div class="s-head"><div class="s-head-top"><div class="kick">Задание 1 · Отправная точка</div><span class="badge b-code">Связь с неделями 4–9</span></div><h2>TrackTribe после регистрации ООО</h2></div>
+  <div class="body">
+    <div class="cards" style="grid-template-columns:1fr 1fr;flex:1">
+      <div class="card">
+        <div>
+          <h3>Продукт и деньги</h3>
+          <ul class="list" style="margin-top:8px">
+            <li>Веб-сервис совместного прослушивания музыки и личных записей без регистрации (QR-вход, P2P WebRTC).</li>
+            <li>Монетизация: <b>Free (0 ₽)</b> с лимитами 10/20/2ч → <b>Pro (150 ₽/мес)</b> через ЮKassa.</li>
+            <li>Базовый план выручки Этапа 1 (ИП НПД, неделя 4): <b>31 500 ₽</b> за 1-й год (ARR 90 000 ₽); на момент подачи оплата не подключена (0 ₽).</li>
+            <li>Триггер реального перехода на ООО (неделя 8): выручка ≥ 25–30 тыс. ₽/мес, грант или найм.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card hl">
+        <div>
+          <h3>ООО «ТрекТрайб» (параметры недели 9)</h3>
+          <ul class="list" style="margin-top:8px">
+            <li>Учебная модель: подача электронно <b>10.11.2026</b>, запись в ЕГРЮЛ <b>13.11.2026</b> (+3 раб. дня).</li>
+            <li>Уставный капитал: <b>10 000 ₽</b>; доли <b>40 % / 60 %</b> — оба учредителя граждане РФ.</li>
+            <li>Директор: <b>Меджидов Заур</b> (УКЭП); в учебной модели штат не нанят (при реальном ООО — ТД с директором ≥ МРОТ).</li>
+            <li>Режим: <b>УСН «доходы» 6 %</b>; основной ОКВЭД <b>62.01</b> (+ 62.02, 62.09, 63.11, 58.29).</li>
+            <li>Сайт: <b>https://tracktribe.ru</b> — на русском языке (RU/EN).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="card accent" style="padding:11px 16px"><p style="color:var(--ink-soft)"><b>Окно возможностей:</b> аккредитация доступна юрлицу сразу после регистрации. Пока не истёк квартал и выручка ниже 1 млн ₽, два самых частых барьера к нам не применяются.</p></div>
+  </div>
+  <div class="foot"><div class="src">Параметры ООО зафиксированы в регистрационном пакете недели 9 (устав, протокол № 1, договор об учреждении).</div><div class="pageno">02 / 12</div></div>
+</section>
+
+<!-- 03 · МОТИВАЦИЯ -->
+<section class="slide" data-title="03 · Что даёт ИТ-аккредитация в 2026 году">
+  <div class="s-head"><div class="s-head-top"><div class="kick">Задание 1 · Мотивация</div><span class="badge b-ok">Льготы и статус 2026</span></div><h2>Зачем ООО «ТрекТрайб» ИТ-аккредитация</h2></div>
+  <div class="body">
+    <div class="cards" style="grid-template-columns:repeat(3,1fr);flex:1">
+      <div class="card hl"><div><span class="badge b-code" style="margin-bottom:8px">сразу после статуса</span><h3>Статус и доверие</h3><p>Запись в реестре Минцифры усиливает позиции при подаче на гранты ФСИ («Студенческий стартап», волна 2027 г.), облачные кредиты и в переговорах с партнёрами.</p></div></div>
+      <div class="card"><div><span class="badge b-ok" style="margin-bottom:8px">после найма</span><h3>Взносы 15 % / 7,6 %</h3><p>Пониженный тариф по ст. 427 НК РФ: 15 % в пределах базы 2 979 000 ₽ и 7,6 % сверх базы. Условие — аккредитация и доля ИТ-доходов ≥ 70 %.</p></div></div>
+      <div class="card"><div><span class="badge b-ok" style="margin-bottom:8px">после найма</span><h3>Кадровые льготы</h3><p>Отсрочка от призыва для ИТ-специалистов, льготная ИТ-ипотека, упрощённый найм (Указ Президента РФ № 83 от 02.03.2022).</p></div></div>
+      <div class="card"><div><span class="badge b-warn" style="margin-bottom:8px">при росте на ОСНО</span><h3>Налог на прибыль 5 %</h3><p>Льготная ставка до 2030 года (п. 1.15 ст. 284 НК РФ) — актуальна при масштабировании и переходе с УСН на ОСНО.</p></div></div>
+      <div class="card"><div><span class="badge b-warn" style="margin-bottom:8px">после реестра ПО</span><h3>Освобождение от НДС</h3><p>пп. 26 п. 2 ст. 149 НК РФ — освобождение от НДС при передаче прав на ПО из Единого реестра российского ПО (отдельный шаг).</p></div></div>
+      <div class="card accent"><div><span class="badge b-warn" style="margin-bottom:8px">важно помнить</span><h3>Мораторий истёк</h3><p>Мораторий на проверки аккредитованных ИТ-компаний в 2026 году не действует (налоговый истёк 03.03.2025, неналоговый — 31.12.2025).</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="src">Источники: НК РФ (ст. 427, 284, 149), ПП РФ от 31.10.2025 № 1705 (предельная база 2 979 000 ₽), Указ № 83.</div><div class="pageno">03 / 12</div></div>
+</section>
+
+<!-- 04 · ПРАВОВАЯ БАЗА -->
+<section class="slide" data-title="04 · Правила 2026: что изменилось">
+  <div class="s-head"><div class="s-head-top"><div class="kick">Задание 1 · Правовая база</div><span class="badge b-ok">Редакция 2026 года</span></div><h2>Правила аккредитации 2026: факты vs мифы</h2></div>
+  <div class="body">
+    <div class="cards" style="grid-template-columns:1fr 1fr;flex:1">
+      <div class="card">
+        <div>
+          <h3>Нормативная база</h3>
+          <ul class="list" style="margin-top:8px">
+            <li><b>ПП № 1729 от 30.09.2022</b> — базовое Положение об аккредитации (в ред. от 01.06.2026).</li>
+            <li><b>ПП № 1949 от 28.11.2025</b> — с 01.01.2026: доля бухвыручки, российский контроль &gt; 50 %, проверка судимости руководителя, сальдо ЕНС ≤ 3 000 ₽.</li>
+            <li><b>ПП № 673 от 01.06.2026</b> — разовый перенос дедлайна-2026 на 1 июля; корректировка правил госучастия.</li>
+            <li><b>Приказы Минцифры № 511 и № 449</b> — обязательные требования к сайту и перечень кодов ИТ-деятельности.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card hl">
+        <div>
+          <h3>Мифы и реальные пороги</h3>
+          <ul class="list" style="margin-top:8px">
+            <li><b>«Автопродление статуса»</b> — отменено с 2026 года: ежегодное подтверждение подают все компании.</li>
+            <li><b>«Нужно минимум 7 сотрудников»</b> — миф: ценза численности в Положении № 1729 нет (это условие льготы МСП).</li>
+            <li><b>«Доля доходов» → «Доля выручки»</b> — строго по бухучёту; «ровно 30 %» недостаточно, нужно строго больше.</li>
+            <li><b>Два разных порога:</b> &gt; 30 % бухвыручки (Минцифры, для статуса) и ≥ 70 % налоговых доходов (ФНС, для льгот).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div class="src">У ООО «ТрекТрайб» вся планируемая выручка — от подписки Pro и лицензирования собственного ПО (100 %); на старте выручка 0 ₽ (< 1 млн ₽).</div><div class="pageno">04 / 12</div></div>
+</section>
+
+<!-- 05 · ПРОВЕРКА КРИТЕРИЕВ -->
+<section class="slide" data-title="05 · Проверка критериев п. 4 Положения № 1729">
+  <div class="s-head"><div class="s-head-top"><div class="kick">Задание 1 · Проверка соответствия</div><span class="badge b-ok">Все критерии закрыты</span></div><h2>Соответствие ООО «ТрекТрайб» критериям п. 4</h2></div>
+  <div class="body">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:190px">Критерий п. 4</th><th style="width:150px">Статус</th><th>Обоснование для ООО «ТрекТрайб»</th></tr></thead>
+        <tbody>
+          <tr><td><b>а) Основной ОКВЭД</b></td><td class="yes">✓ Выполнено</td><td>ОКВЭД 62.01 входит в класс 62 перечня; доп. коды 62.02, 62.09, 63.11, 58.29 в запасе.</td></tr>
+          <tr><td><b>б) Средняя зарплата</b></td><td class="mid">○ Не применяется</td><td>ООО младше квартала (рег. 13.11.2026 по заявке от 10.11, подача в дек. 2026); при реальном ООО — ТД с директором ≥ МРОТ.</td></tr>
+          <tr><td><b>в) Доля ИТ &gt; 30 %</b></td><td class="mid">○ Не проверяется</td><td>Фактическая выручка = 0 ₽ (&lt; 1 млн ₽, оплата не подключена); вся планируемая выручка от Pro и лицензий ПО — 100 % ИТ.</td></tr>
+          <tr><td><b>г) Сайт на русском</b></td><td class="yes">✓ С доработкой</td><td>https://tracktribe.ru на русском с ценами (0 ₽ / 150 ₽); доводим реквизиты по приказу № 511.</td></tr>
+          <tr><td><b>д) Согласие 20009</b></td><td class="yes">✓ Готовим</td><td>Форма КНД 1110058, период с 01.01.2026, без конечной даты; подаём до заявления.</td></tr>
+          <tr><td><b>е) Нет отказов п. 17</b></td><td class="yes">✓ Выполнено</td><td>Коммерческое ООО, сальдо ЕНС = 0 ₽, судимостей у директора Меджидова Заура нет.</td></tr>
+          <tr><td><b>ж) Контроль РФ</b></td><td class="yes">✓ Выполнено</td><td>100 % долей у двух граждан РФ (Меджидов Заур — 40 %, Амини Аким — 60 %).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><div class="src">ФНС (ЕНС, согласие), МВД (судимость), ЕГРЮЛ и ГИР БО проверяются Минцифры автоматически по СМЭВ (до 48 часов).</div><div class="pageno">05 / 12</div></div>
+</section>
+
+<!-- 06 · КОМПЛЕКТ ДОКУМЕНТОВ -->
+<section class="slide" data-title="06 · Комплект документов для заявки">
+  <div class="s-head"><div class="s-head-top"><div class="kick">Задание 2 · Документы</div><span class="badge b-code">Минимальный комплект</span></div><h2>Что подаём сами и что приходит по СМЭВ</h2></div>
+  <div class="body">
+    <div class="cards" style="grid-template-columns:1fr 1fr;flex:1">
+      <div class="card hl">
+        <div>
+          <h3>Подаём сами</h3>
+          <ul class="list" style="margin-top:8px">
+            <li><b>Заявление об аккредитации</b> — в ЛК ИТ-компании на Госуслугах, подпись УКЭП директора Меджидова Заура.</li>
+            <li><b>Согласие с кодом 20009 (КНД 1110058)</b> — через ЛК ФНС <i>до подачи заявления</i>; период с 01.01.2026, бессрочно.</li>
+            <li><b>Справка о выручке от ИТ</b> — по форме Минцифры (п. 6 Положения № 1729): выручка от Pro и её доля.</li>
+            <li><b>Справка об отсутствии судимости</b> — заказываем заранее для сверки с МВД (к заявке не прикладывается).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <h3>Приходит межведомственно (СМЭВ)</h3>
+          <ul class="list" style="margin-top:8px">
+            <li><b>ФНС:</b> наличие согласия 20009, сальдо ЕНС (не более 3 000 ₽), среднемесячные выплаты работникам.</li>
+            <li><b>МВД:</b> отсутствие неснятой/непогашенной судимости и розыска у директора.</li>
+            <li><b>ЕГРЮЛ:</b> наименование ООО «ТрекТрайб», основной ОКВЭД 62.01, адрес, учредители (40/60).</li>
+            <li><b>ГИР БО:</b> бухгалтерская отчётность — официальный источник проверки доли выручки.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="card accent" style="padding:10px 16px"><p style="color:var(--ink-soft)">Прототипы <b>Согласия 20009</b> и <b>Справки о выручке</b> подготовлены в формате `.docx`. При дозапросе Минцифры срок ответа — <b>5 рабочих дней</b>.</p></div>
+  </div>
+  <div class="foot"><div class="src">Файлы прототипов: <b>Согласие_на_раскрытие_налоговой_тайны_20009_ТрекТрайб.docx</b> и <b>Справка_о_выручке_ТрекТрайб.docx</b>.</div><div class="pageno">06 / 12</div></div>
+</section>
+
+<!-- 07 · ЧЕК-ЛИСТ САЙТА -->
+<section class="slide" data-title="07 · Сайт по приказу № 511 — чек-лист">
+  <div class="s-head"><div class="s-head-top"><div class="kick">Задание 2 · Официальный сайт</div><span class="badge b-code">Приказ Минцифры № 511</span></div><h2>Чек-лист доработки https://tracktribe.ru</h2></div>
+  <div class="body">
+    <div class="cards" style="grid-template-columns:1fr 1fr;flex:1">
+      <div class="card">
+        <div>
+          <h3>Уже есть на сайте</h3>
+          <ul class="list" style="margin-top:8px">
+            <li>Описание ИТ-продукта на русском языке (синхронный веб-плеер, QR-вход, P2P WebRTC).</li>
+            <li>Открытые тарифы: <b>Free — 0 ₽</b> и <b>Pro — 150 ₽/мес</b> (без «по запросу»).</li>
+            <li>Свободный доступ к описанию без регистрации и передачи ПДн.</li>
+            <li>Круглосуточная доступность демо-лендинга по HTTPS (в демо указан Telegram-контакт).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card hl">
+        <div>
+          <h3>Добавить до подачи заявки</h3>
+          <ul class="list" style="margin-top:8px">
+            <li>Полные реквизиты <b>ООО «ТрекТрайб»</b> (ИНН, ОГРН, юр. адрес) взамен демо-формулировки / ИП.</li>
+            <li>Основной <b>ОКВЭД 62.01</b> в блоке реквизитов.</li>
+            <li>Коды видов ИТ-деятельности по <b>приказу Минцифры № 449</b>.</li>
+            <li>Корпоративные почты (<b>support@, legal@, copyright@tracktribe.ru</b>) и контактный <b>телефон поддержки</b>.</li>
+            <li>Актуализация оферты и политики ПДн под ООО (из плана 1-го месяца недели 9).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div class="src">Отсутствие цен или формулировка «по запросу» — самостоятельное основание для отказа; версия EN остаётся дополнением к русской.</div><div class="pageno">07 / 12</div></div>
+</section>
+
+<!-- 08 · ПЛАН ПОДАЧИ -->
+<section class="slide" data-title="08 · План подачи — декабрь 2026">
+  <div class="s-head"><div class="s-head-top"><div class="kick">Задание 3 · Дорожная карта</div><span class="badge b-ok">Окно 1-го квартала</span></div><h2>Пошаговый план подачи — декабрь 2026</h2></div>
+  <div class="body">
+    <div class="cards" style="grid-template-columns:repeat(4,1fr);flex:1">
+      <div class="card"><div><span class="badge b-code">День 0 (13.11)</span><h3 style="margin-top:6px">1. Сверка ЕГРЮЛ</h3><p>Лист записи (+3 раб. дня от подачи 10.11), устав, проверка ОКВЭД 62.01 и адреса — Заур.</p></div></div>
+      <div class="card"><div><span class="badge b-code">Дни 1–10</span><h3 style="margin-top:6px">2. Чек-лист сайта</h3><p>Реквизиты ООО, коды № 449, телефон, цены — Аким, Заур.</p></div></div>
+      <div class="card"><div><span class="badge b-code">Дни 1–10</span><h3 style="margin-top:6px">3. Сверка ЕНС</h3><p>Контроль нулевого сальдо ЕНС и отсутствия пеней — Заур.</p></div></div>
+      <div class="card"><div><span class="badge b-code">Дни 5–15</span><h3 style="margin-top:6px">4. Справка МВД</h3><p>Заказ справки об отсутствии судимости директора — Заур.</p></div></div>
+      <div class="card"><div><span class="badge b-code">Дни 10–20</span><h3 style="margin-top:6px">5. Согласие 20009</h3><p>Подача КНД 1110058 через ЛК ФНС с 01.01.2026 — Заур.</p></div></div>
+      <div class="card"><div><span class="badge b-code">Дни 10–20</span><h3 style="margin-top:6px">6. Справка о выручке</h3><p>Подготовка справки по бухучёту с даты рег. — Аким, Заур.</p></div></div>
+      <div class="card hl"><div><span class="badge b-ok">Дни 20–30</span><h3 style="margin-top:6px">7. Заявление ЕПГУ</h3><p>Подача в ЛК ИТ-компании, подпись УКЭП директора — Заур.</p></div></div>
+      <div class="card hl"><div><span class="badge b-ok">+15 раб. дней</span><h3 style="margin-top:6px">8. Запись в реестре</h3><p>Решение Минцифры; дозапрос — ответ за 5 раб. дней.</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="src">Компании, созданные и аккредитованные в 2026 году, освобождены от планового подтверждения 2026 года.</div><div class="pageno">08 / 12</div></div>
+</section>
+
+<!-- 09 · ЦИКЛ ПОДТВЕРЖДЕНИЯ -->
+<section class="slide" data-title="09 · Решение и ежегодное подтверждение">
+  <div class="s-head"><div class="s-head-top"><div class="kick">Задание 3 · Жизненный цикл</div><span class="badge b-warn">Автопродления нет</span></div><h2>Решение по заявке и календарь подтверждения</h2></div>
+  <div class="body">
+    <div class="cards" style="grid-template-columns:1fr 1fr;flex:1">
+      <div class="card">
+        <div>
+          <h3>Получение статуса</h3>
+          <ul class="list" style="margin-top:8px">
+            <li>Срок рассмотрения — <b>15 рабочих дней</b> (п. 16 Положения № 1729).</li>
+            <li>При дозапросе — <b>5 рабочих дней</b> на ответ (срок приостанавливается).</li>
+            <li>Отдельного бумажного свидетельства нет: статус подтверждается <b>записью в реестре</b> и уведомлением на ЕПГУ.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card hl">
+        <div>
+          <h3>Ежегодное подтверждение (первое — в 2027)</h3>
+          <ul class="list" style="margin-top:8px">
+            <li><b>Май 2027:</b> подготовка справки о бухвыручке (с 01.01.2027, если в 2026 выручки ООО не было).</li>
+            <li><b>До 20 мая:</b> ФНС передаёт Минцифры сведения о выплатах и льготах.</li>
+            <li><b>До 1 июня 2027:</b> подача заявления о подтверждении + справки на ЕПГУ.</li>
+            <li><b>До 1 / 22 сентября:</b> решение по проверке и уведомление в ЛК.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div class="src">Перенос дедлайна на 1 июля в 2026 г. (ПП № 673) был разовым — на 2027 год ориентируемся на базовый срок 1 июня.</div><div class="pageno">09 / 12</div></div>
+</section>
+
+<!-- 10 · ТИПИЧНЫЕ ОШИБКИ -->
+<section class="slide" data-title="10 · Типичные ошибки стартапов">
+  <div class="s-head"><div class="s-head-top"><div class="kick">К обсуждению · Типичные ошибки</div><span class="badge b-code">Профилактика отказов</span></div><h2>Где чаще всего ломается заявка и как мы это закрыли</h2></div>
+  <div class="body">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:280px">Типичная ошибка</th><th style="width:280px">Последствие</th><th>Как закрыто в ООО «ТрекТрайб»</th></tr></thead>
+        <tbody>
+          <tr><td><b>Сайт «в разработке» или только EN</b></td><td>Отказ по приказу № 511</td><td>`tracktribe.ru` на русском, чек-лист закрывается до подачи.</td></tr>
+          <tr><td><b>Цены «по запросу» / нет тарифов</b></td><td>Самостоятельный повод для отказа</td><td>Явно указаны Free 0 ₽ и Pro 150 ₽/мес.</td></tr>
+          <tr><td><b>Нет действующего согласия 20009</b></td><td>Приостановка и дозапрос</td><td>Подаём КНД 1110058 заранее, без конечной даты.</td></tr>
+          <tr><td><b>Налоговые доходы вместо бухвыручки</b></td><td>Расхождение с ГИР БО</td><td>Считаем по бухучёту; на старте 0 ₽ (льгота &lt; 1 млн ₽), плановая доля ИТ = 100 %.</td></tr>
+          <tr><td><b>Расчёт на «автопродление»</b></td><td>Исключение из реестра после 1 июня</td><td>Дата 1 июня 2027 внесена в календарь отчётности ООО.</td></tr>
+          <tr><td><b>Ожидание найма перед подачей</b></td><td>Потеря льготного окна 1-го квартала</td><td>Подаём в декабре 2026 сразу после регистрации ООО.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><div class="src">Все 6 частых причин отказа закрыты процедурно до момента отправки заявления на ЕПГУ.</div><div class="pageno">10 / 12</div></div>
+</section>
+
+<!-- 11 · РИСК-РЕЕСТР -->
+<section class="slide" data-title="11 · Риск-реестр (R-10 — R-13)">
+  <div class="s-head"><div class="s-head-top"><div class="kick">Задание 3 · Риск-реестр</div><span class="badge b-warn">Дополнение R-10 — R-13</span></div><h2>Риски ИТ-аккредитации: триггеры и меры</h2></div>
+  <div class="body">
+    <div class="cards" style="grid-template-columns:1fr 1fr;flex:1">
+      <div class="card"><div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="badge b-code">R-10</span><span class="badge b-warn">Средняя / Среднее</span></div><h3>Сайт не соответствует приказу № 511</h3><p><b>Мера:</b> закрытие чек-листа до подачи (реквизиты ООО, ОКВЭД 62.01, коды № 449, телефон, цены Free/Pro 150 ₽).</p></div></div>
+      <div class="card"><div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="badge b-code">R-11</span><span class="badge b-warn">Средняя / Среднее</span></div><h3>Согласие 20009 не действует</h3><p><b>Мера:</b> подача КНД 1110058 до заявления, период с 01.01.2026 без конечной даты; резерв 5 раб. дней на дозапрос.</p></div></div>
+      <div class="card hl"><div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="badge b-code">R-12</span><span class="badge b-warn">Низкая / Высокое</span></div><h3>Пропуск подтверждения до 1 июня 2027</h3><p><b>Мера:</b> контрольная дата в календаре ООО; подготовка справки о выручке в начале мая.</p></div></div>
+      <div class="card"><div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="badge b-code">R-13</span><span class="badge b-warn">Низкая / Среднее</span></div><h3>Доля ИТ-доходов &lt; 70 % после найма</h3><p><b>Мера:</b> фокус выручки на подписке Pro и лицензировании ПО; ежеквартальный контроль доли с расчётом УСН.</p></div></div>
+    </div>
+    <div class="card accent" style="padding:10px 16px"><p style="color:var(--ink-soft)"><b>Стратегическая опция:</b> включение ПО TrackTribe в Единый реестр российского ПО снимает зарплатный критерий и открывает льготу по НДС на ОСНО.</p></div>
+  </div>
+  <div class="foot"><div class="src">Часть единого сквозного риск-реестра TrackTribe (R-01–R-09 из недель 4–5, R-10–R-13 — неделя 11, R-14–R-20 — недели 6–12).</div><div class="pageno">11 / 12</div></div>
+</section>
+
+<!-- 12 · ВЫВОДЫ -->
+<section class="slide" data-title="12 · Выводы — готовность к заявке">
+  <div class="s-head"><div class="s-head-top"><div class="kick">Выводы</div><span class="badge b-ok">К заявке всё готово</span></div><h2>Итоги подготовки ООО «ТрекТрайб»</h2></div>
+  <div class="body">
+    <div class="cards" style="grid-template-columns:repeat(3,1fr);flex:1">
+      <div class="card">
+        <div>
+          <h3>1. Критерии</h3>
+          <ul class="list" style="margin-top:8px">
+            <li>ОКВЭД 62.01, 100 % контроля у граждан РФ (40/60), ЕНС 0 ₽.</li>
+            <li>Два барьера (квартал и 1 млн ₽) в 2026 не применяются.</li>
+            <li>Наём доп. штата не требуется (при реальном ООО — ТД с директором ≥ МРОТ).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card hl">
+        <div>
+          <h3>2. Документы</h3>
+          <ul class="list" style="margin-top:8px">
+            <li>Заявление на ЕПГУ с УКЭП директора Меджидова Заура.</li>
+            <li>Прототипы Согласия 20009 и Справки о выручке готовы.</li>
+            <li>Чек-лист доработки `tracktribe.ru` по приказу № 511.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <h3>3. План и контроль</h3>
+          <ul class="list" style="margin-top:8px">
+            <li>Подача — декабрь 2026; решение — 15 рабочих дней.</li>
+            <li>Первое подтверждение — до 1 июня 2027.</li>
+            <li>Риск-реестр дополнен `R-10`–`R-13`.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div class="src"><b>TrackTribe</b> · Меджидов Заур · Амини Аким · ЭФБО-04-23 · Практическое занятие № 22 · Неделя 11</div><div class="pageno">12 / 12</div></div>
+</section>
+
+</div></div>
+<div id="hud">
+  <button id="prev">← Назад</button>
+  <span id="cnt" class="num">01 / 12</span>
+  <select id="jump"></select>
+  <div id="bar"><i id="bar-fill"></i></div>
+  <button id="next">Вперёд →</button>
+  <button id="print-btn">⎙ PDF</button>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,n=slides.length,
+      scaler=document.getElementById('scaler'),cnt=document.getElementById('cnt'),
+      bar=document.getElementById('bar'),barFill=document.getElementById('bar-fill'),jump=document.getElementById('jump');
+  slides.forEach(function(s,idx){var o=document.createElement('option');o.value=idx;o.textContent=s.getAttribute('data-title');jump.appendChild(o);});
+  function fit(){var s=Math.min((window.innerWidth-24)/1280,(window.innerHeight-62)/720);scaler.style.transform='scale('+Math.max(0.2,s)+')';}
+  function pad(k){return k<10?'0'+k:''+k;}
+  function show(k){i=Math.max(0,Math.min(n-1,k));slides.forEach(function(s,j){s.classList.toggle('on',j===i);});cnt.textContent=pad(i+1)+' / '+pad(n);barFill.style.width=((i+1)/n*100)+'%';jump.value=i;}
+  document.getElementById('prev').onclick=function(){show(i-1);};
+  document.getElementById('next').onclick=function(){show(i+1);};
+  document.getElementById('print-btn').onclick=function(){window.print();};
+  jump.onchange=function(){show(parseInt(this.value,10));};
+  bar.onclick=function(e){var r=bar.getBoundingClientRect();show(Math.floor((e.clientX-r.left)/r.width*n));};
+  document.addEventListener('keydown',function(e){if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'||e.key===' ')show(i+1);else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='p'||e.key==='P')window.print();});
+  window.addEventListener('resize',fit);fit();show(0);
+})();
+</script>
+</body>
+</html>
